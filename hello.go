@@ -1,6 +1,12 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"strconv"
+	"time"
+)
+
+var globel = "globel"
 
 func abc() {
 	fmt.Println("Hello, Go is working!")
@@ -17,6 +23,12 @@ func rectangle(width, height int) (area int, perimeter int) {
 	perimeter = 2 * (width + height)
 	return // automatically returns area, perimeter
 }
+
+type User struct {
+	Name string
+	Age  int
+}
+
 func main() {
 	name := "jayaram"
 	var name12 = "hello"
@@ -96,11 +108,51 @@ func main() {
 
 	//Example with Map
 	for key, value := range users {
-		fmt.Println("Name:", key, "Age:", value)
+		fmt.Println("Name:", key, "Age:", value, globel)
 	}
 
 	//Example with String
 	for index, char := range "GoLang" {
 		fmt.Printf("Index: %d, Char: %c\n", index, char)
 	}
+	//convert str to num
+	str := "99.5"
+
+	num, err := strconv.ParseFloat(str, 64) // string → float64
+	if err != nil {
+		fmt.Println("Error:", err)
+	} else {
+		fmt.Println("Converted float:", num)
+	}
+
+	// Get current local time
+	now := time.Now()
+	fmt.Println("Current Time:", now)
+
+	// Different formats
+	fmt.Println("Date:", now.Format("2006-01-02"))
+	fmt.Println("Time:", now.Format("15:04:05"))
+	fmt.Println("Custom:", now.Format("02-Jan-2006 03:04 PM"))
+
+	fmt.Println("Year:", now.Year())
+	fmt.Println("Month:", now.Month())
+	fmt.Println("Day:", now.Day())
+	fmt.Println("Hour:", now.Hour())
+	fmt.Println("Minute:", now.Minute())
+	fmt.Println("Second:", now.Second())
+
+	// pointer
+
+	x := 10
+	ptr := &x // pointer to x
+
+	*ptr = 20                              // change value at address
+	fmt.Println("x after change:", x, ptr) // 20
+
+	//  u := User{"Alice", 25}
+	// p := &u   // pointer to struct
+
+	// p.Age = 30   // directly update via pointer
+	// fmt.Println(u) // {Alice 30}
+
 }
